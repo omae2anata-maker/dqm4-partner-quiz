@@ -28,7 +28,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory public
 
 トップの「スカウト指数」から開けます。起動中は [スカウト指数を直接開く](http://127.0.0.1:8000/scout-power.html) こともできます。
 
-- 編成A・Bそれぞれに最大4体の攻撃力を直接入力し、バフ2枠、特性、編成ごとのデバフを選びます。
+- 編成A・Bそれぞれに最大4体の攻撃力または魔力（かしこさ）を直接入力し、バフ2枠、特性、編成ごとのデバフを選びます。
 - 基準相手はHP100・守備力100です。補助効果を反映した仮想ダメージの合計を基準HPで割って最終指数を求めます。強い方を100とした相対指数も別に表示します。補正にはDQM3準拠の仮定やDQM4ユーザー検証値が含まれます。
 - 画面は `public/scout-power.html` と `public/scout-power.css`、操作は `public/scout-power.mjs`、式と効果量は `public/scout-power-model.mjs`、作業資料の参照メモは `public/scout-power-reference.mjs` です。
 

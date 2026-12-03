@@ -1,10 +1,9 @@
 export const model = {
-  hp: 100, defense: 100, attackScale: 2, divisor: 4, maxAttack: 999999,
-  source: 'https://note.com/zeratinsensei2/n/nc7259aa35d79',
-  stages: [1, 1.25, 1.5]
+  hp: 100, defense: 100, attackScale: 2, divisor: 4, maxStat: 999999,
+  source: 'https://note.com/zeratinsensei2/n/nc7259aa35d79'
 }
 
-export const buffs = {
+const attackBuffs = {
   none: {label: 'なし'},
   baishion: {label: 'バイシオン +1段階（DQM3準拠の仮定）', stages: 1},
   baikiruto: {label: 'バイキルト +2段階（DQM4ユーザー検証）', stages: 2},
@@ -12,6 +11,21 @@ export const buffs = {
   attack2: {label: '攻撃力アップ2 +48（入力値に未反映の場合）', bonus: 48},
   attack3: {label: '攻撃力アップ3 +80（入力値に未反映の場合）', bonus: 80},
   attack4: {label: '攻撃力アップ4 +200（入力値に未反映の場合）', bonus: 200}
+}
+
+const wisdomBuffs = {
+  none: {label: 'なし'},
+  intera: {label: 'インテラ +1段階（DQM3準拠の仮定）', stages: 1},
+  inte: {label: 'インテ +2段階（DQM4ユーザー検証）', stages: 2},
+  wisdom1: {label: 'かしこさアップ1 +52（入力値に未反映の場合）', bonus: 52},
+  wisdom2: {label: 'かしこさアップ2 +96（入力値に未反映の場合）', bonus: 96},
+  wisdom3: {label: 'かしこさアップ3 +160（入力値に未反映の場合）', bonus: 160},
+  wisdom4: {label: 'かしこさアップ4 +400（入力値に未反映の場合）', bonus: 400}
+}
+
+export const stats = {
+  attack: {label: '攻撃力', stages: [1, 1.25, 1.5], buffs: attackBuffs},
+  wisdom: {label: '魔力（かしこさ）', stages: [1, 1.4, 1.8], buffs: wisdomBuffs}
 }
 
 export const debuffs = {
@@ -35,17 +49,18 @@ export const traits = {
 export function calculateParty(members, debuff) {
   const defense = debuffs[debuff].defense
   const results = members.map(member => {
-    if (!Number.isInteger(member.attack) || member.attack < 0 || member.attack > model.maxAttack) return null
+    if (!Number.isInteger(member.value) || member.value < 0 || member.value > model.maxStat) return null
+    const {buffs, stages} = stats[member.stat]
     const selected = member.buffs.map(id => buffs[id])
-    const stages = Math.min(model.stages.length - 1, selected.reduce((sum, buff) => sum + (buff.stages ?? 0), 0))
+    const stage = Math.min(stages.length - 1, selected.reduce((sum, buff) => sum + (buff.stages ?? 0), 0))
     const bonus = Math.max(0, ...selected.map(buff => buff.bonus ?? 0))
-    const attack = (member.attack + bonus) * model.stages[stages]
+    const effective = (member.value + bonus) * stages[stage]
     const trait = traits[member.trait]
     const multiplier = member.trait === 'rocket' ? (member.late ? trait.late : trait.early) :
       member.trait === 'spirit' && member.lowHp ? trait.multiplier : 1
     const damage = defense === undefined ? null :
-      Math.max(0, (model.attackScale * attack - defense) / model.divisor) * multiplier
-    return {attack, damage}
+      Math.max(0, (model.attackScale * effective - defense) / model.divisor) * multiplier
+    return {effective, damage}
   })
   const filled = results.filter(Boolean)
   const total = filled.length && defense !== undefined ?
