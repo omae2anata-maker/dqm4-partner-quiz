@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b27">
+  <title>DQM4 スカウトパワー指数</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./scout.css">
+  <link rel="stylesheet" href="./scout-power.css">
+  <script type="module" src="./scout-power.mjs"></script>
+</head>
+<body>
+  <header class="mast"><span class="brand-icon" aria-hidden="true">✧</span><span>DQM4 <span class="brand-sub">冒険の手帖</span></span><a class="mast-link" href="./">相棒診断</a></header>
+  <main class="scout">
+    <header class="panel result-head">
+      <h1>スカウトパワー指数</h1>
+      <p>仲間の攻撃力を直接入力し、バフ・特性・デバフを選んで編成をくらべます。</p>
+      <p class="eyebrow">指数は編成比較用です。ゲーム内のスカウト成功率とは異なります。</p>
+    </header>
+    <section class="panel">
+      <h2>編成</h2>
+      <p class="muted">攻撃力が空欄の仲間は計算から外れます。基準相手はHP100・守備力100です。</p>
+      <div class="scout-grid" id="power-parties"></div>
+    </section>
+    <div class="panel">
+      <a class="secondary video-link" href="https://www.youtube.com/@OMEtoAnate" target="_blank" rel="noopener noreferrer">製作者チャンネルを見る</a>
+    </div>
+    <details class="panel">
+      <summary>計算方法</summary>
+      <div id="power-method"></div>
+    </details>
+    <p class="power-previous"><a href="./scout.html">ゲーム内の表示率を記録する（スカウト計算）</a></p>
+  </main>
+  <footer>『ドラゴンクエストモンスターズ４』非公式ファンツール</footer>
+</body>
+</html>

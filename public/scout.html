@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b27">
+  <title>DQM4 スカウト計算</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./scout.css">
+  <script type="module" src="./scout.mjs"></script>
+</head>
+<body>
+  <header class="mast"><span class="brand-icon" aria-hidden="true">✧</span><span>DQM4 <span class="brand-sub">冒険の手帖</span></span><a class="mast-link" href="./">相棒診断</a></header>
+  <main class="scout">
+    <header class="panel result-head">
+      <h1>スカウト計算</h1>
+      <p>攻撃力とかしこさから2つの編成をくらべ、ゲーム内の表示率を条件と一緒に記録できます。</p>
+      <p id="model-label" class="eyebrow"></p>
+    </header>
+    <section class="panel" aria-labelledby="condition-title">
+      <h2 id="condition-title">対象・条件</h2>
+      <div id="conditions" class="scout-grid"></div>
+      <p class="muted">肉やバフなどは実測の照合に使います。スコアには能力値の入力だけを使います。</p>
+    </section>
+    <section class="panel" aria-labelledby="party-title">
+      <h2 id="party-title">編成比較</h2>
+      <p class="muted">補正がある場合は適用後の攻撃力・かしこさを入力してください。参加しない枠の寄与は0です。</p>
+      <div class="scout-grid" id="parties"></div>
+      <h3>比較結果</h3>
+      <div class="scout-grid">
+        <label>目標スコア（任意）<input id="goal" type="number" min="0" max="3999996" step="1"></label>
+        <label>目標成功率（任意・%）<input id="rate-goal" type="number" min="0" max="100" step="any"></label>
+      </div>
+      <p id="rate-goal-note" class="muted">成功率からの逆算には、DQM4で検証した換算式が必要です。</p>
+      <div class="scout-grid" id="comparison"></div>
+    </section>
+    <section class="panel" aria-labelledby="records-title">
+      <h2 id="records-title">ゲーム内の実測記録</h2>
+      <p class="muted">記録と保存した編成は、このブラウザ内に保存されます。</p>
+      <div class="scout-grid">
+        <label>記録する編成<select id="record-party"><option value="0">編成A</option><option value="1">編成B</option></select></label>
+        <label>ゲーム内表示率（%）<input id="record-rate" type="number" min="0" max="100" step="any"></label>
+      </div>
+      <label>メモ<textarea id="record-notes" maxlength="1000" rows="2"></textarea></label>
+      <div class="scout-actions">
+        <button class="primary" id="save-record" type="button">実測を記録</button>
+        <button class="secondary" id="cancel-edit" type="button" hidden>編集を取り消す</button>
+      </div>
+      <p id="scout-status" class="scout-status" role="status"></p>
+      <label>記録を検索<input id="search" type="search" placeholder="対象名・編成名・メモ"></label>
+      <div id="records"></div>
+      <div class="scout-actions transfer">
+        <button class="secondary" id="export-json" type="button">JSON出力</button>
+        <button class="secondary" id="export-csv" type="button">CSV出力</button>
+        <button class="secondary" id="import-json" type="button">JSON取り込み</button>
+        <input id="import-file" type="file" accept=".json,application/json" hidden>
+        <button class="secondary" id="clear-records" type="button">全記録を消去</button>
+      </div>
+    </section>
+    <details class="panel">
+      <summary>モデルの前提と出典</summary>
+      <p>各参加者は攻撃力とかしこさのうち高い方を採用し、それらを合算します。DQM4の成功率に換算する係数は未確認です。実測の一致判定は画面で記録した項目に基づきます。</p>
+      <ul>
+        <li><a href="https://kyokugen.info/dqm3/dqm3_scout.html">極限攻略のDQM3スカウト検証</a></li>
+        <li><a href="https://game8.jp/dqm4/831980">ゲームエイトのDQM4スカウト解説</a></li>
+      </ul>
+    </details>
+  </main>
+  <footer>『ドラゴンクエストモンスターズ４』非公式ファンツール</footer>
+</body>
+</html>

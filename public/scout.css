@@ -1,0 +1,21 @@
+.scout-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.scout h1{font-size:clamp(1.8rem,6vw,2.6rem)}
+.scout label{display:grid;gap:.25rem;font-weight:650;min-width:0}
+.scout input:not([type=checkbox]),.scout textarea,.scout select{width:100%;min-width:0;min-height:44px;border:1px solid #abb8ad;background:#fff;border-radius:8px;padding:.55rem;color:inherit;font:inherit}
+.scout textarea{resize:vertical}
+.scout fieldset,.scout-card{min-width:0;border:1px solid var(--line);border-radius:10px;padding:.75rem;margin:0 0 .75rem}
+.scout legend{padding:0 .3rem;font-weight:750}
+.scout .check{display:flex;align-items:center;min-height:44px;gap:.5rem}
+.scout [type=checkbox]{width:1.2rem;height:1.2rem;accent-color:var(--accent)}
+.scout .scout-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:.65rem 0}
+.scout .member-grid{margin-top:.45rem}
+.scout .member-score{margin:.35rem 0 0}
+.scout .score{font-size:1.55rem;font-weight:800}
+.scout .measurement{background:#e9f1fb;color:#214771;border-radius:.4rem;padding:.1rem .35rem;font-weight:750}
+.scout .estimate{background:#f5e8cd;color:#684818;border-radius:.4rem;padding:.1rem .35rem;font-weight:750;font-size:.85rem}
+.scout .scout-status:not(:empty){padding:.65rem;background:#edf3eb;border-radius:8px}
+.scout #conditions,.scout #record-notes,.scout #search,.scout .transfer{margin-bottom:.75rem}
+.scout #comparison,.scout #records,.scout details p{margin-top:.75rem}
+.scout .entry-notes{overflow-wrap:anywhere;white-space:pre-wrap}
+.scout .scout-card{overflow-wrap:anywhere}
+@media(max-width:620px){.scout-grid:not(.member-grid){grid-template-columns:1fr}}

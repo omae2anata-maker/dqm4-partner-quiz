@@ -7,7 +7,7 @@
 ターミナルでこのフォルダを開き、Python 3 でローカルサーバーを起動します。
 
 ```sh
-cd ~/Documents/DQM4
+cd "/Volumes/SSD-PHPU3A/アプリ開発/Documents/DQM4"
 python3 -m http.server 8000 --bind 127.0.0.1 --directory public
 ```
 
@@ -24,23 +24,28 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory public
 
 診断では各回答の点を合算し、候補ごとの個別点を2倍したうえで関連するスタイル・戦法の点を加えます。同点はデータの掲載順で解決します。主人公が未決定なら、両編の第一候補を相性順に表示します。候補と冒頭の回答例は体験版時期の掲載情報を照合し、製品版の実機確認状況を結果画面に記載しています。初期スキルは同梱の作業資料 `DQM4_trial_monsters_recipes_traits_skills.xlsx` とその参照元の体験版データを照合しました。
 
-## GitHubへ保存
+## スカウトパワー指数
 
-GitHubで空のリポジトリを作り、このフォルダで次を実行します。URLは作成したリポジトリのものに置き換えてください。
+トップの「スカウト指数」から開けます。起動中は [スカウト指数を直接開く](http://127.0.0.1:8000/scout-power.html) こともできます。
 
-```sh
-git init -b main
-git add public vercel.json README.md .gitignore
-git commit -m "Add DQM4 partner quiz"
-git remote add origin https://github.com/OWNER/REPOSITORY.git
-git push -u origin main
-```
+- 編成A・Bそれぞれに最大4体の攻撃力を直接入力し、バフ2枠、特性、編成ごとのデバフを選びます。
+- 基準相手はHP100・守備力100です。補助効果を反映した仮想ダメージの合計を基準HPで割って最終指数を求めます。強い方を100とした相対指数も別に表示します。補正にはDQM3準拠の仮定やDQM4ユーザー検証値が含まれます。
+- 画面は `public/scout-power.html` と `public/scout-power.css`、操作は `public/scout-power.mjs`、式と効果量は `public/scout-power-model.mjs`、作業資料の参照メモは `public/scout-power-reference.mjs` です。
 
-## Vercelで公開
+## スカウト計算の実測記録
 
-1. Vercelにログインし、「Add New…」→「Project」でGitHubのリポジトリをインポートします。
-2. Framework Preset は **Other**、Root Directory はリポジトリのルートを使います。ビルドコマンドは空欄で、公開ディレクトリは **public** です。`vercel.json` でも出力先を指定しています。
-3. 「Deploy」を選ぶと、成功後にプロジェクトの公開URLが表示されます。連携後は本番ブランチへのpushで再デプロイされます。
+スカウト指数ページ下部の「ゲーム内の表示率を記録する（スカウト計算）」から開けます。直接開く場合は [ローカルのスカウト計算](http://127.0.0.1:8000/scout.html) を使います。
+
+- 2編成を比較できます。各編成で最大4体が参加でき、各参加者の攻撃力とかしこさの高い方を合算します。
+- 目標スコアを入力すると、必要有効値の合計と不足分が分かります。DQM4の成功率への換算式は未校正です。
+- 対象名・条件・編成とゲーム内表示率を一緒に記録できます。記録と名前付き編成はブラウザ内に保存されます。途中の入力は同じタブ内で再表示できます。
+- 実測記録はJSONとCSVに書き出せます。JSON取り込みでは新しい記録が追加されます。
+
+画面は `public/scout.html` と `public/scout.css`、操作と保存は `public/scout.mjs`、モデルとデータ検証は `public/scout-model.mjs` にあります。
+
+## 既存サイトに反映
+
+公開する場合は、差分を確認して診断サイトと同じGitHubリポジトリの `main` にpushします。接続済みのVercelプロジェクトがその変更をデプロイします。Framework Presetは **Other**、出力先は **public** です。ビルドコマンドは空欄です。公開後、スカウト指数は既存ドメインの `/scout-power.html`、実測記録は `/scout.html` で開けます。
 
 - [Vercelの静的サイト設定](https://vercel.com/docs/builds/configure-a-build)
 - [VercelのGitHub連携](https://vercel.com/docs/git/vercel-for-github)
