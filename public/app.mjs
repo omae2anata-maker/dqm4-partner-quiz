@@ -120,7 +120,10 @@ function renderResult(result) {
       <summary>ゲーム情報の出典と確認状況</summary>
       <p>${verification.checked} 照合。 ${verification.demo} ${verification.retail}</p>
       <ul>${sources.map(([title, url]) => `<li><a href="${url}">${title}</a></li>`).join('')}</ul>
-    </details>`
+    </details>
+    <div class="panel">
+      <a class="secondary video-link" href="https://youtu.be/QxAlvtcSpN4" target="_blank" rel="noopener noreferrer">診断ツールの紹介動画を見る</a>
+    </div>`
   panel.className = 'result'
 }
 

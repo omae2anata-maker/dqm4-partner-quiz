@@ -73,3 +73,4 @@ footer{color:#475b51;font-size:.8rem;text-align:center}
 .share-options[open] summary::after{transform:rotate(225deg);margin-bottom:-.2em}
 .share-link{color:inherit;text-decoration:none}
 .share-options p{margin:0}
+.video-link{display:flex;align-items:center;justify-content:center;color:inherit;text-align:center;text-decoration:none}
